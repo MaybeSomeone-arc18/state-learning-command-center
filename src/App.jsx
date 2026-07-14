@@ -3,7 +3,7 @@ import {
   LayoutDashboard, Search, Activity, 
   Sparkles, ArrowRight, CheckCircle2, ChevronRight,
   TrendingDown, TrendingUp, CheckSquare, Target, ChevronLeft,
-  AlertTriangle, FileText, Users
+  AlertTriangle, FileText, Users, Menu, X, PanelLeftClose, PanelLeftOpen
 } from 'lucide-react';
 import fullData from './data/full_aser.json';
 
@@ -1077,7 +1077,11 @@ export default function App() {
     context: null 
   });
   // Navigation History Stack for "Back" buttons
-  const [history, setHistory] = useState([]); 
+  const [history, setHistory] = useState([]);
+
+  // Sidebar state — collapsed on desktop, closed on mobile
+  const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
+  const [mobileSidebarOpen, setMobileSidebarOpen] = useState(false); 
 
   // Unified Application State
   const [interventions, setInterventions] = useState([]);
@@ -1179,6 +1183,8 @@ export default function App() {
       currentWorkspace: workspace,
       ...payload
     }));
+    // Close mobile sidebar on navigation
+    setMobileSidebarOpen(false);
   };
 
   const navigateBack = () => {
@@ -1271,36 +1277,59 @@ export default function App() {
   }
   return (
     <div className="app-container">
+      {/* MOBILE OVERLAY BACKDROP */}
+      {mobileSidebarOpen && (
+        <div className="sidebar-overlay" onClick={() => setMobileSidebarOpen(false)} />
+      )}
+
       {/* SIDEBAR */}
-      <aside className="sidebar">
+      <aside className={`sidebar${sidebarCollapsed ? ' collapsed' : ''}${mobileSidebarOpen ? ' mobile-open' : ''}`}>
         <div className="sidebar-header">
-          <div style={{background: 'var(--action-primary)', color: 'white', padding: 4, borderRadius: 4}}>
+          <div style={{background: 'var(--action-primary)', color: 'white', padding: 4, borderRadius: 4, flexShrink: 0}}>
             <Target size={18} />
           </div>
           <h1>District Learning Command Center</h1>
+          {/* Desktop collapse toggle */}
+          <button
+            className="sidebar-collapse-btn"
+            onClick={() => setSidebarCollapsed(c => !c)}
+            title={sidebarCollapsed ? 'Expand sidebar' : 'Collapse sidebar'}
+          >
+            {sidebarCollapsed ? <PanelLeftOpen size={16} /> : <PanelLeftClose size={16} />}
+          </button>
+          {/* Mobile close button (shown inside open overlay) */}
+          <button
+            className="sidebar-collapse-btn"
+            style={{display: mobileSidebarOpen ? 'flex' : 'none'}}
+            onClick={() => setMobileSidebarOpen(false)}
+          >
+            <X size={16} />
+          </button>
         </div>
         <nav className="sidebar-nav">
-          <div className={`nav-item ${appState.currentWorkspace === 'BRIEF' ? 'active' : ''}`} onClick={() => navigate('BRIEF')}>
-            <LayoutDashboard size={16} /> Priority Action Queue
+          <div className={`nav-item ${appState.currentWorkspace === 'BRIEF' ? 'active' : ''}`} onClick={() => navigate('BRIEF')} title="Priority Action Queue">
+            <LayoutDashboard size={16} /><span className="nav-item-label"> Priority Action Queue</span>
           </div>
-          <div className={`nav-item ${appState.currentWorkspace === 'EXPLORER' ? 'active' : ''}`} onClick={() => navigate('EXPLORER')}>
-            <Search size={16} /> School Risk Explorer
+          <div className={`nav-item ${appState.currentWorkspace === 'EXPLORER' ? 'active' : ''}`} onClick={() => navigate('EXPLORER')} title="School Risk Explorer">
+            <Search size={16} /><span className="nav-item-label"> School Risk Explorer</span>
           </div>
-          <div className={`nav-item ${appState.currentWorkspace === 'PLANNER' ? 'active' : ''}`} onClick={() => navigate('PLANNER')}>
-            <Activity size={16} /> Intervention Planner
+          <div className={`nav-item ${appState.currentWorkspace === 'PLANNER' ? 'active' : ''}`} onClick={() => navigate('PLANNER')} title="Intervention Planner">
+            <Activity size={16} /><span className="nav-item-label"> Intervention Planner</span>
           </div>
-          <div className={`nav-item ${appState.currentWorkspace === 'TRACKER' ? 'active' : ''}`} onClick={() => navigate('TRACKER')}>
-            <CheckCircle2 size={16} /> Intervention Tracker
+          <div className={`nav-item ${appState.currentWorkspace === 'TRACKER' ? 'active' : ''}`} onClick={() => navigate('TRACKER')} title="Intervention Tracker">
+            <CheckCircle2 size={16} /><span className="nav-item-label"> Intervention Tracker</span>
           </div>
-          <div className={`nav-item ${appState.currentWorkspace === 'IMPACT' ? 'active' : ''}`} onClick={() => navigate('IMPACT')}>
-            <TrendingUp size={16} /> Impact Dashboard
+          <div className={`nav-item ${appState.currentWorkspace === 'IMPACT' ? 'active' : ''}`} onClick={() => navigate('IMPACT')} title="Impact Dashboard">
+            <TrendingUp size={16} /><span className="nav-item-label"> Impact Dashboard</span>
           </div>
         </nav>
         
-        <div style={{marginTop: 'auto', padding: 20, borderTop: '1px solid var(--border-light)'}}>
-          <div style={{fontSize: 12, fontWeight: 600, color: 'var(--text-secondary)', marginBottom: 8}}>BUDGET REMAINING</div>
-          <div style={{fontSize: 20, fontWeight: 700, color: 'var(--text-primary)'}}>
-            ₹{(budgetRemaining / 100000).toFixed(1)}L
+        <div className="sidebar-footer" style={{marginTop: 'auto', padding: 20, borderTop: '1px solid var(--border-light)'}}>
+          <div className="sidebar-budget-detail">
+            <div style={{fontSize: 12, fontWeight: 600, color: 'var(--text-secondary)', marginBottom: 8}}>BUDGET REMAINING</div>
+            <div style={{fontSize: 20, fontWeight: 700, color: 'var(--text-primary)'}}>
+              ₹{(budgetRemaining / 100000).toFixed(1)}L
+            </div>
           </div>
           <div className="timeline-bar-bg" style={{marginTop: 8}}>
             <div className="timeline-bar-fill target" style={{width: `${(usedBudget / TOTAL_BUDGET) * 100}%`, background: 'var(--action-primary)'}}></div>
@@ -1311,6 +1340,10 @@ export default function App() {
       {/* MAIN AREA */}
       <div className="main-area">
         <header className="top-bar">
+          {/* Hamburger — visible on mobile/tablet */}
+          <button className="topbar-menu-btn" onClick={() => setMobileSidebarOpen(o => !o)} aria-label="Open menu">
+            <Menu size={20} />
+          </button>
           <div className="breadcrumb">
             <span>DLCC Platform</span> 
             <ChevronRight size={14} color="var(--text-tertiary)" />
@@ -1342,6 +1375,30 @@ export default function App() {
           </div>
         </main>
       </div>
+
+      {/* MOBILE BOTTOM NAV — shown at ≤600px */}
+      <nav className="mobile-bottom-nav">
+        <div className={`mobile-nav-item ${appState.currentWorkspace === 'BRIEF' ? 'active' : ''}`} onClick={() => navigate('BRIEF')}>
+          <LayoutDashboard size={20} />
+          <span>Queue</span>
+        </div>
+        <div className={`mobile-nav-item ${appState.currentWorkspace === 'EXPLORER' ? 'active' : ''}`} onClick={() => navigate('EXPLORER')}>
+          <Search size={20} />
+          <span>Explorer</span>
+        </div>
+        <div className={`mobile-nav-item ${appState.currentWorkspace === 'PLANNER' ? 'active' : ''}`} onClick={() => navigate('PLANNER')}>
+          <Activity size={20} />
+          <span>Planner</span>
+        </div>
+        <div className={`mobile-nav-item ${appState.currentWorkspace === 'TRACKER' ? 'active' : ''}`} onClick={() => navigate('TRACKER')}>
+          <CheckCircle2 size={20} />
+          <span>Tracker</span>
+        </div>
+        <div className={`mobile-nav-item ${appState.currentWorkspace === 'IMPACT' ? 'active' : ''}`} onClick={() => navigate('IMPACT')}>
+          <TrendingUp size={20} />
+          <span>Impact</span>
+        </div>
+      </nav>
     </div>
   );
 }

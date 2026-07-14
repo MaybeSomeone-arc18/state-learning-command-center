@@ -460,6 +460,273 @@ select.native-select { padding: 8px 12px; border: 1px solid var(--border-light);
 .badge-danger { background: var(--status-danger-bg); color: var(--status-danger-text); }
 .badge-warning { background: var(--status-warning-bg); color: var(--status-warning-text); }
 .badge-success { background: var(--status-success-bg); color: var(--status-success-text); }
+.badge-info { background: var(--status-info-bg); color: var(--status-info-text); }
+
+.timeline-bar-bg { height: 4px; background: var(--border-light); border-radius: 2px; overflow: hidden; }
+.timeline-bar-fill { height: 100%; border-radius: 2px; transition: width 0.4s ease; }
+
+.clean-list { list-style: none; padding: 0; }
+.clean-list li { padding: 6px 0; border-bottom: 1px solid var(--border-light); }
+.clean-list li:last-child { border-bottom: none; }
 
 .fade-in { animation: fadeIn 0.2s ease-out; }
 @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+/* ---------------------------------------------------- */
+/* Sidebar Collapse & Responsive Layout                  */
+/* ---------------------------------------------------- */
+
+/* Sidebar transition */
+.sidebar {
+  transition: width 0.22s cubic-bezier(0.4,0,0.2,1);
+  overflow: hidden;
+  flex-shrink: 0;
+}
+.sidebar.collapsed {
+  width: 56px;
+}
+.sidebar.collapsed .sidebar-header h1,
+.sidebar.collapsed .nav-item-label,
+.sidebar.collapsed .sidebar-budget-detail {
+  display: none;
+}
+.sidebar.collapsed .sidebar-header {
+  padding: 20px 12px;
+  justify-content: center;
+}
+.sidebar.collapsed .nav-item {
+  justify-content: center;
+  padding: 10px;
+  gap: 0;
+}
+.sidebar.collapsed .sidebar-footer {
+  padding: 12px;
+  align-items: center;
+  justify-content: center;
+}
+.sidebar-collapse-btn {
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: var(--text-secondary);
+  display: flex;
+  align-items: center;
+  padding: 4px;
+  border-radius: var(--radius-sm);
+  flex-shrink: 0;
+  transition: color 0.1s;
+}
+.sidebar-collapse-btn:hover {
+  color: var(--text-primary);
+  background: var(--bg-hover);
+}
+
+/* Mobile overlay backdrop */
+.sidebar-overlay {
+  display: none;
+}
+
+/* Top-bar hamburger (mobile only) */
+.topbar-menu-btn {
+  display: none;
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: var(--text-secondary);
+  padding: 4px;
+  border-radius: var(--radius-sm);
+  margin-right: 12px;
+  align-items: center;
+}
+.topbar-menu-btn:hover { color: var(--text-primary); }
+
+/* Mobile bottom navigation */
+.mobile-bottom-nav {
+  display: none;
+}
+
+/* Responsive grid collapse */
+@media (max-width: 1024px) {
+  .pipeline-sidepanel {
+    width: 340px;
+  }
+}
+
+@media (max-width: 860px) {
+  /* Sidebar becomes overlay drawer on tablet */
+  .sidebar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 100%;
+    z-index: 200;
+    transform: translateX(-100%);
+    width: 260px !important;
+    box-shadow: 4px 0 24px rgba(0,0,0,0.12);
+  }
+  .sidebar.mobile-open {
+    transform: translateX(0);
+  }
+  /* Restore nav labels when open as overlay */
+  .sidebar.mobile-open .sidebar-header h1,
+  .sidebar.mobile-open .nav-item-label,
+  .sidebar.mobile-open .sidebar-budget-detail {
+    display: block;
+  }
+  .sidebar.mobile-open .sidebar-header {
+    padding: 24px 20px 16px;
+    justify-content: space-between;
+  }
+  .sidebar.mobile-open .nav-item {
+    justify-content: flex-start;
+    padding: 8px 12px;
+    gap: 12px;
+  }
+  .sidebar-collapse-btn {
+    display: none;
+  }
+  /* Overlay backdrop */
+  .sidebar-overlay {
+    display: block;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.35);
+    z-index: 199;
+    backdrop-filter: blur(2px);
+  }
+  /* Show hamburger in top bar */
+  .topbar-menu-btn {
+    display: flex;
+  }
+  /* Grids go 2-col on tablet */
+  .grid-cols-3 {
+    grid-template-columns: 1fr 1fr;
+  }
+  .kpi-strip {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  /* Tracker side panel goes below */
+  .pipeline-workspace-grid {
+    flex-direction: column;
+    height: auto;
+  }
+  .pipeline-sidepanel {
+    width: 100%;
+  }
+}
+
+@media (max-width: 600px) {
+  /* All grids go single column */
+  .grid-cols-2,
+  .grid-cols-3 {
+    grid-template-columns: 1fr;
+  }
+  .kpi-strip {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  /* Workspace padding shrinks */
+  .workspace-content {
+    padding: 24px 16px;
+  }
+  .top-bar {
+    padding: 0 16px;
+  }
+  /* Cards get less padding */
+  .health-score-widget, .metric-card {
+    padding: 20px;
+  }
+  .health-score-huge {
+    font-size: 48px;
+  }
+  .health-score-widget {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 16px;
+  }
+  /* Projection widget stack */
+  .projection-widget {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 16px;
+  }
+  /* Sim cards full width */
+  .sim-matrix {
+    grid-template-columns: 1fr;
+  }
+  /* Pipeline board scrolls horizontally */
+  .pipeline-board {
+    overflow-x: auto;
+  }
+  /* Filter bar wraps */
+  .filter-bar {
+    flex-wrap: wrap;
+    gap: 10px;
+    padding: 12px;
+  }
+  select.native-select {
+    min-width: 0;
+    flex: 1 1 120px;
+  }
+  /* Breadcrumb truncate */
+  .breadcrumb {
+    font-size: 12px;
+    overflow: hidden;
+  }
+  .breadcrumb span:first-child {
+    display: none;
+  }
+  /* Workspace title */
+  h2.workspace-title {
+    font-size: 20px;
+  }
+  /* Mobile bottom nav visible */
+  .mobile-bottom-nav {
+    display: flex;
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: var(--bg-surface);
+    border-top: 1px solid var(--border-light);
+    z-index: 100;
+    justify-content: space-around;
+    align-items: center;
+    padding: 8px 0 max(8px, env(safe-area-inset-bottom));
+    box-shadow: 0 -2px 12px rgba(0,0,0,0.06);
+  }
+  .mobile-nav-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    padding: 4px 8px;
+    cursor: pointer;
+    color: var(--text-tertiary);
+    font-size: 10px;
+    font-weight: 500;
+    border-radius: var(--radius-sm);
+    min-width: 52px;
+    transition: color 0.15s;
+  }
+  .mobile-nav-item.active {
+    color: var(--action-primary);
+  }
+  /* Add bottom padding so content isn't hidden behind bottom nav */
+  .workspace-content {
+    padding-bottom: 80px;
+  }
+  /* Action items wrap on small screens */
+  .action-item {
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+}
+
+@media (max-width: 380px) {
+  .kpi-strip {
+    grid-template-columns: 1fr 1fr;
+  }
+  .health-score-huge {
+    font-size: 40px;
+  }
+}
