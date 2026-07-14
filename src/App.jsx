@@ -106,12 +106,12 @@ const PriorityActionQueueWorkspace = ({ data, healthScore, actionQueue, interven
   return (
     <div className="fade-in">
       <h2 className="workspace-title">Priority Action Queue</h2>
-      <p className="workspace-desc">Executive summary of district operations and pending actions.</p>
+      <p className="workspace-desc">Executive summary of state operations and pending actions.</p>
 
       <div className="grid-cols-3" style={{ marginBottom: 32 }}>
         <div className="health-score-widget clickable" onClick={() => onNavigate('HEALTH_BREAKDOWN', { context: { data, healthScore } })}>
           <div>
-            <h3 className="section-title" style={{marginBottom: 8}}>District Health Score</h3>
+            <h3 className="section-title" style={{marginBottom: 8}}>State Health Score</h3>
             <div className="health-score-huge">{healthScore} <span style={{fontSize: 24, color: 'var(--text-tertiary)'}}>/100</span></div>
             <div className="health-trend">
               {healthScore < 70 ? <TrendingDown size={16} color="var(--status-danger-text)"/> : <Sparkles size={16} color="var(--status-success-text)"/>} 
@@ -224,7 +224,7 @@ const PriorityActionQueueWorkspace = ({ data, healthScore, actionQueue, interven
 
 const HealthBreakdownWorkspace = ({ context, onBack }) => {
   if (!context || !context.data) {
-    return <EmptyState title="Context Lost" message="The data context for the district health breakdown is missing. Please return to the Priority Action Queue to reload the metrics." actionText="Return to Priority Action Queue" onAction={onBack} />;
+    return <EmptyState title="Context Lost" message="The data context for the state health breakdown is missing. Please return to the Priority Action Queue to reload the metrics." actionText="Return to Priority Action Queue" onAction={onBack} />;
   }
   const { data, healthScore } = context;
   const critical = data.filter(d => d.percentage > 40);
@@ -238,7 +238,7 @@ const HealthBreakdownWorkspace = ({ context, onBack }) => {
       <div style={{marginBottom: 24, cursor: 'pointer', color: 'var(--text-secondary)', display: 'inline-flex', alignItems: 'center', gap: 4}} onClick={onBack}>
         <ChevronLeft size={16}/> Back
       </div>
-      <h2 className="workspace-title">District Health Breakdown</h2>
+      <h2 className="workspace-title">State Health Breakdown</h2>
       <p className="workspace-desc">Detailed analysis of the factors contributing to the current score of {healthScore}/100.</p>
       
       <div className="grid-cols-2" style={{marginBottom: 24}}>
@@ -418,7 +418,7 @@ const InterventionPlannerWorkspace = ({ activeGap, currentHealthScore, budget, o
       {selectedStrategy && (
         <div className="projection-widget fade-in">
           <div>
-            <div style={{fontSize: 13, fontWeight: 500, opacity: 0.9, marginBottom: 8}}>Projected District Health Impact</div>
+            <div style={{fontSize: 13, fontWeight: 500, opacity: 0.9, marginBottom: 8}}>Projected State Health Impact</div>
             <div className="projection-score">
               {currentHealthScore} <ArrowRight className="projection-arrow" size={24}/> <span className="projection-new">{currentHealthScore + Math.floor(selectedStrategy.reduction / 5)}</span>
             </div>
@@ -749,7 +749,7 @@ const InterventionDetailWorkspace = ({ activeIntervention, onUpdateStatus, onBac
             <li><strong>Baseline Deficit:</strong> {intervention.gap.percentage}%</li>
             <li><strong>Target Reduction:</strong> {intervention.strategy.reduction}% relative</li>
             <li><strong>Projected New Baseline:</strong> {(intervention.gap.percentage - (intervention.gap.percentage * (intervention.strategy.reduction/100))).toFixed(1)}%</li>
-            <li><strong>District Score Impact:</strong> +{Math.floor(intervention.strategy.reduction / 5)} points</li>
+            <li><strong>State Score Impact:</strong> +{Math.floor(intervention.strategy.reduction / 5)} points</li>
           </ul>
         </div>
       </div>
@@ -942,7 +942,7 @@ const ImpactDashboardWorkspace = () => {
   return (
     <div className="fade-in">
       <h2 className="workspace-title">Success Metrics & Impact Dashboard</h2>
-      <p className="workspace-desc" style={{marginBottom: 32}}>Real-time business value and educational outcomes delivered by the DLCC.</p>
+      <p className="workspace-desc" style={{marginBottom: 32}}>Real-time business value and educational outcomes delivered by the SLCC.</p>
 
       <div className="grid-cols-2" style={{marginBottom: 24}}>
         <div className="metric-card">
@@ -984,7 +984,7 @@ const ImpactDashboardWorkspace = () => {
       <div className="ai-insight">
         <Sparkles size={20} color="#2563EB" style={{flexShrink:0}}/>
         <div className="ai-insight-text">
-          <strong>System Impact Summary:</strong> Since deploying the DLCC, the district has reduced the gap-to-intervention lifecycle by 92%. Active tracking has ensured 91% of principals are submitting on-time telemetry, enabling dynamic re-allocation of funds for maximum ASER outcome.
+          <strong>System Impact Summary:</strong> Since deploying the SLCC, the state has reduced the gap-to-intervention lifecycle by 92%. Active tracking has ensured 91% of principals are submitting on-time telemetry, enabling dynamic re-allocation of funds for maximum ASER outcome.
         </div>
       </div>
     </div>
@@ -998,9 +998,9 @@ const BudgetLedgerWorkspace = ({ interventions, budget, onBack }) => {
     if (inv.history) {
       inv.history.forEach(h => {
         if (h.status === 'draft') {
-          transactions.push({ id: `${inv.id}-draft`, date: h.date, intervention: inv.strategy.name, amount: inv.strategy.cost, type: 'Reserved', reason: `Initiative planned for ${inv.gap.state} Grade ${inv.gap.grade}`, officer: 'Current DEO' });
+          transactions.push({ id: `${inv.id}-draft`, date: h.date, intervention: inv.strategy.name, amount: inv.strategy.cost, type: 'Reserved', reason: `Initiative planned for ${inv.gap.state} Grade ${inv.gap.grade}`, officer: 'Current SEO' });
         } else if (h.status === 'running') {
-          transactions.push({ id: `${inv.id}-running`, date: h.date, intervention: inv.strategy.name, amount: inv.strategy.cost, type: 'Deducted', reason: `Initiative deployed and active`, officer: 'Current DEO' });
+          transactions.push({ id: `${inv.id}-running`, date: h.date, intervention: inv.strategy.name, amount: inv.strategy.cost, type: 'Deducted', reason: `Initiative deployed and active`, officer: 'Current SEO' });
         }
       });
     }
@@ -1236,7 +1236,7 @@ export default function App() {
     const encodedUri = encodeURI(csvContent);
     const link = document.createElement("a");
     link.setAttribute("href", encodedUri);
-    link.setAttribute("download", "district_report.csv");
+    link.setAttribute("download", "state_report.csv");
     document.body.appendChild(link);
     link.click();
     document.body.removeChild(link);
@@ -1288,7 +1288,7 @@ export default function App() {
           <div style={{background: 'var(--action-primary)', color: 'white', padding: 4, borderRadius: 4, flexShrink: 0}}>
             <Target size={18} />
           </div>
-          <h1>District Learning Command Center</h1>
+          <h1>State Learning Command Center</h1>
           {/* Desktop collapse toggle */}
           <button
             className="sidebar-collapse-btn"
@@ -1345,7 +1345,7 @@ export default function App() {
             <Menu size={20} />
           </button>
           <div className="breadcrumb">
-            <span>DLCC Platform</span> 
+            <span>SLCC Platform</span> 
             <ChevronRight size={14} color="var(--text-tertiary)" />
             <span className="breadcrumb-active">
               {appState.currentWorkspace === 'BRIEF' && 'Priority Action Queue'}

@@ -46,7 +46,7 @@ for (let i = 1; i < lines.length; i++) {
   const percentage = parseFloat(percentageStr);
   if (isNaN(percentage)) continue;
 
-  // We are primarily interested in aggregate "All" subsets for the District Level View
+  // We are primarily interested in aggregate "All" subsets for the State Level View
   // unless we want to show gender/school type gaps. To keep performance high, we include them all.
   
   // Generating a unique ID for React keys
