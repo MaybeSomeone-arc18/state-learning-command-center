@@ -1,0 +1,502 @@
+[
+  {
+    "id": "ASER-RAJ-G1-REA",
+    "state": "Rajasthan",
+    "grade": "1",
+    "subject": "Reading",
+    "skillLevel": "Not even letter",
+    "percentage": 47.4,
+    "year": "2024",
+    "sampleSize": "N/A"
+  },
+  {
+    "id": "ASER-TAM-G1-REA",
+    "state": "Tamil Nadu",
+    "grade": "1",
+    "subject": "Reading",
+    "skillLevel": "Not even letter",
+    "percentage": 43.4,
+    "year": "2024",
+    "sampleSize": "N/A"
+  },
+  {
+    "id": "ASER-BIH-G1-REA",
+    "state": "Bihar",
+    "grade": "1",
+    "subject": "Reading",
+    "skillLevel": "Not even letter",
+    "percentage": 42.5,
+    "year": "2024",
+    "sampleSize": "N/A"
+  },
+  {
+    "id": "ASER-MAD-G1-REA",
+    "state": "Madhya Pradesh",
+    "grade": "1",
+    "subject": "Reading",
+    "skillLevel": "Not even letter",
+    "percentage": 40.9,
+    "year": "2024",
+    "sampleSize": "N/A"
+  },
+  {
+    "id": "ASER-CHH-G1-REA",
+    "state": "Chhattisgarh",
+    "grade": "1",
+    "subject": "Reading",
+    "skillLevel": "Not even letter",
+    "percentage": 39.9,
+    "year": "2024",
+    "sampleSize": "N/A"
+  },
+  {
+    "id": "ASER-JHA-G1-REA",
+    "state": "Jharkhand",
+    "grade": "1",
+    "subject": "Reading",
+    "skillLevel": "Not even letter",
+    "percentage": 37.6,
+    "year": "2024",
+    "sampleSize": "N/A"
+  },
+  {
+    "id": "ASER-ASS-G1-REA",
+    "state": "Assam",
+    "grade": "1",
+    "subject": "Reading",
+    "skillLevel": "Not even letter",
+    "percentage": 34.5,
+    "year": "2024",
+    "sampleSize": "N/A"
+  },
+  {
+    "id": "ASER-KAR-G1-REA",
+    "state": "Karnataka",
+    "grade": "1",
+    "subject": "Reading",
+    "skillLevel": "Not even letter",
+    "percentage": 32.7,
+    "year": "2024",
+    "sampleSize": "N/A"
+  },
+  {
+    "id": "ASER-TEL-G1-REA",
+    "state": "Telangana",
+    "grade": "1",
+    "subject": "Reading",
+    "skillLevel": "Not even letter",
+    "percentage": 30.8,
+    "year": "2024",
+    "sampleSize": "N/A"
+  },
+  {
+    "id": "ASER-ODI-G1-REA",
+    "state": "Odisha",
+    "grade": "1",
+    "subject": "Reading",
+    "skillLevel": "Not even letter",
+    "percentage": 29.8,
+    "year": "2024",
+    "sampleSize": "N/A"
+  },
+  {
+    "id": "ASER-UTT-G1-REA",
+    "state": "Uttar Pradesh",
+    "grade": "1",
+    "subject": "Reading",
+    "skillLevel": "Not even letter",
+    "percentage": 29.8,
+    "year": "2024",
+    "sampleSize": "N/A"
+  },
+  {
+    "id": "ASER-MAH-G1-REA",
+    "state": "Maharashtra",
+    "grade": "1",
+    "subject": "Reading",
+    "skillLevel": "Not even letter",
+    "percentage": 26,
+    "year": "2024",
+    "sampleSize": "N/A"
+  },
+  {
+    "id": "ASER-UTT-G1-REA",
+    "state": "Uttarakhand",
+    "grade": "1",
+    "subject": "Reading",
+    "skillLevel": "Not even letter",
+    "percentage": 25.9,
+    "year": "2024",
+    "sampleSize": "N/A"
+  },
+  {
+    "id": "ASER-GUJ-G1-REA",
+    "state": "Gujarat",
+    "grade": "1",
+    "subject": "Reading",
+    "skillLevel": "Not even letter",
+    "percentage": 24.9,
+    "year": "2024",
+    "sampleSize": "N/A"
+  },
+  {
+    "id": "ASER-BIH-G2-REA",
+    "state": "Bihar",
+    "grade": "2",
+    "subject": "Reading",
+    "skillLevel": "Not even letter",
+    "percentage": 23.3,
+    "year": "2024",
+    "sampleSize": "N/A"
+  },
+  {
+    "id": "ASER-ARU-G1-REA",
+    "state": "Arunachal Pradesh",
+    "grade": "1",
+    "subject": "Reading",
+    "skillLevel": "Not even letter",
+    "percentage": 23.2,
+    "year": "2024",
+    "sampleSize": "N/A"
+  },
+  {
+    "id": "ASER-RAJ-G2-REA",
+    "state": "Rajasthan",
+    "grade": "2",
+    "subject": "Reading",
+    "skillLevel": "Not even letter",
+    "percentage": 23.1,
+    "year": "2024",
+    "sampleSize": "N/A"
+  },
+  {
+    "id": "ASER-AND-G1-REA",
+    "state": "Andhra Pradesh",
+    "grade": "1",
+    "subject": "Reading",
+    "skillLevel": "Not even letter",
+    "percentage": 22.5,
+    "year": "2024",
+    "sampleSize": "N/A"
+  },
+  {
+    "id": "ASER-MAD-G2-REA",
+    "state": "Madhya Pradesh",
+    "grade": "2",
+    "subject": "Reading",
+    "skillLevel": "Not even letter",
+    "percentage": 20.6,
+    "year": "2024",
+    "sampleSize": "N/A"
+  },
+  {
+    "id": "ASER-GUJ-G2-REA",
+    "state": "Gujarat",
+    "grade": "2",
+    "subject": "Reading",
+    "skillLevel": "Not even letter",
+    "percentage": 18.3,
+    "year": "2024",
+    "sampleSize": "N/A"
+  },
+  {
+    "id": "ASER-PUN-G1-REA",
+    "state": "Punjab",
+    "grade": "1",
+    "subject": "Reading",
+    "skillLevel": "Not even letter",
+    "percentage": 18.1,
+    "year": "2024",
+    "sampleSize": "N/A"
+  },
+  {
+    "id": "ASER-HAR-G1-REA",
+    "state": "Haryana",
+    "grade": "1",
+    "subject": "Reading",
+    "skillLevel": "Not even letter",
+    "percentage": 17.5,
+    "year": "2024",
+    "sampleSize": "N/A"
+  },
+  {
+    "id": "ASER-JHA-G2-REA",
+    "state": "Jharkhand",
+    "grade": "2",
+    "subject": "Reading",
+    "skillLevel": "Not even letter",
+    "percentage": 17.2,
+    "year": "2024",
+    "sampleSize": "N/A"
+  },
+  {
+    "id": "ASER-TAM-G2-REA",
+    "state": "Tamil Nadu",
+    "grade": "2",
+    "subject": "Reading",
+    "skillLevel": "Not even letter",
+    "percentage": 16.9,
+    "year": "2024",
+    "sampleSize": "N/A"
+  },
+  {
+    "id": "ASER-ASS-G2-REA",
+    "state": "Assam",
+    "grade": "2",
+    "subject": "Reading",
+    "skillLevel": "Not even letter",
+    "percentage": 16.4,
+    "year": "2024",
+    "sampleSize": "N/A"
+  },
+  {
+    "id": "ASER-JAM-G1-REA",
+    "state": "Jammu And Kashmir",
+    "grade": "1",
+    "subject": "Reading",
+    "skillLevel": "Not even letter",
+    "percentage": 16.3,
+    "year": "2024",
+    "sampleSize": "N/A"
+  },
+  {
+    "id": "ASER-CHH-G2-REA",
+    "state": "Chhattisgarh",
+    "grade": "2",
+    "subject": "Reading",
+    "skillLevel": "Not even letter",
+    "percentage": 16.1,
+    "year": "2024",
+    "sampleSize": "N/A"
+  },
+  {
+    "id": "ASER-WES-G1-REA",
+    "state": "West Bengal",
+    "grade": "1",
+    "subject": "Reading",
+    "skillLevel": "Not even letter",
+    "percentage": 15.9,
+    "year": "2024",
+    "sampleSize": "N/A"
+  },
+  {
+    "id": "ASER-MIZ-G1-REA",
+    "state": "Mizoram",
+    "grade": "1",
+    "subject": "Reading",
+    "skillLevel": "Not even letter",
+    "percentage": 15.5,
+    "year": "2024",
+    "sampleSize": "N/A"
+  },
+  {
+    "id": "ASER-ODI-G2-REA",
+    "state": "Odisha",
+    "grade": "2",
+    "subject": "Reading",
+    "skillLevel": "Not even letter",
+    "percentage": 14.5,
+    "year": "2024",
+    "sampleSize": "N/A"
+  },
+  {
+    "id": "ASER-KAR-G2-REA",
+    "state": "Karnataka",
+    "grade": "2",
+    "subject": "Reading",
+    "skillLevel": "Not even letter",
+    "percentage": 14.4,
+    "year": "2024",
+    "sampleSize": "N/A"
+  },
+  {
+    "id": "ASER-TEL-G2-REA",
+    "state": "Telangana",
+    "grade": "2",
+    "subject": "Reading",
+    "skillLevel": "Not even letter",
+    "percentage": 13.2,
+    "year": "2024",
+    "sampleSize": "N/A"
+  },
+  {
+    "id": "ASER-KER-G1-REA",
+    "state": "Kerala",
+    "grade": "1",
+    "subject": "Reading",
+    "skillLevel": "Not even letter",
+    "percentage": 12.9,
+    "year": "2024",
+    "sampleSize": "N/A"
+  },
+  {
+    "id": "ASER-BIH-G3-REA",
+    "state": "Bihar",
+    "grade": "3",
+    "subject": "Reading",
+    "skillLevel": "Not even letter",
+    "percentage": 12.7,
+    "year": "2024",
+    "sampleSize": "N/A"
+  },
+  {
+    "id": "ASER-UTT-G2-REA",
+    "state": "Uttar Pradesh",
+    "grade": "2",
+    "subject": "Reading",
+    "skillLevel": "Not even letter",
+    "percentage": 12.5,
+    "year": "2024",
+    "sampleSize": "N/A"
+  },
+  {
+    "id": "ASER-HIM-G1-REA",
+    "state": "Himachal Pradesh",
+    "grade": "1",
+    "subject": "Reading",
+    "skillLevel": "Not even letter",
+    "percentage": 11.6,
+    "year": "2024",
+    "sampleSize": "N/A"
+  },
+  {
+    "id": "ASER-RAJ-G3-REA",
+    "state": "Rajasthan",
+    "grade": "3",
+    "subject": "Reading",
+    "skillLevel": "Not even letter",
+    "percentage": 11.6,
+    "year": "2024",
+    "sampleSize": "N/A"
+  },
+  {
+    "id": "ASER-MEG-G1-REA",
+    "state": "Meghalaya",
+    "grade": "1",
+    "subject": "Reading",
+    "skillLevel": "Not even letter",
+    "percentage": 10.8,
+    "year": "2024",
+    "sampleSize": "N/A"
+  },
+  {
+    "id": "ASER-UTT-G2-REA",
+    "state": "Uttarakhand",
+    "grade": "2",
+    "subject": "Reading",
+    "skillLevel": "Not even letter",
+    "percentage": 10.5,
+    "year": "2024",
+    "sampleSize": "N/A"
+  },
+  {
+    "id": "ASER-MAD-G3-REA",
+    "state": "Madhya Pradesh",
+    "grade": "3",
+    "subject": "Reading",
+    "skillLevel": "Not even letter",
+    "percentage": 10.3,
+    "year": "2024",
+    "sampleSize": "N/A"
+  },
+  {
+    "id": "ASER-SIK-G1-REA",
+    "state": "Sikkim",
+    "grade": "1",
+    "subject": "Reading",
+    "skillLevel": "Not even letter",
+    "percentage": 10.1,
+    "year": "2024",
+    "sampleSize": "N/A"
+  },
+  {
+    "id": "ASER-JHA-G3-REA",
+    "state": "Jharkhand",
+    "grade": "3",
+    "subject": "Reading",
+    "skillLevel": "Not even letter",
+    "percentage": 10,
+    "year": "2024",
+    "sampleSize": "N/A"
+  },
+  {
+    "id": "ASER-AND-G2-REA",
+    "state": "Andhra Pradesh",
+    "grade": "2",
+    "subject": "Reading",
+    "skillLevel": "Not even letter",
+    "percentage": 9.6,
+    "year": "2024",
+    "sampleSize": "N/A"
+  },
+  {
+    "id": "ASER-MAH-G2-REA",
+    "state": "Maharashtra",
+    "grade": "2",
+    "subject": "Reading",
+    "skillLevel": "Not even letter",
+    "percentage": 9.6,
+    "year": "2024",
+    "sampleSize": "N/A"
+  },
+  {
+    "id": "ASER-GUJ-G3-REA",
+    "state": "Gujarat",
+    "grade": "3",
+    "subject": "Reading",
+    "skillLevel": "Not even letter",
+    "percentage": 9.3,
+    "year": "2024",
+    "sampleSize": "N/A"
+  },
+  {
+    "id": "ASER-WES-G2-REA",
+    "state": "West Bengal",
+    "grade": "2",
+    "subject": "Reading",
+    "skillLevel": "Not even letter",
+    "percentage": 9.2,
+    "year": "2024",
+    "sampleSize": "N/A"
+  },
+  {
+    "id": "ASER-BIH-G4-REA",
+    "state": "Bihar",
+    "grade": "4",
+    "subject": "Reading",
+    "skillLevel": "Not even letter",
+    "percentage": 8.8,
+    "year": "2024",
+    "sampleSize": "N/A"
+  },
+  {
+    "id": "ASER-ARU-G2-REA",
+    "state": "Arunachal Pradesh",
+    "grade": "2",
+    "subject": "Reading",
+    "skillLevel": "Not even letter",
+    "percentage": 8.7,
+    "year": "2024",
+    "sampleSize": "N/A"
+  },
+  {
+    "id": "ASER-TAM-G3-REA",
+    "state": "Tamil Nadu",
+    "grade": "3",
+    "subject": "Reading",
+    "skillLevel": "Not even letter",
+    "percentage": 8.6,
+    "year": "2024",
+    "sampleSize": "N/A"
+  },
+  {
+    "id": "ASER-PUN-G2-REA",
+    "state": "Punjab",
+    "grade": "2",
+    "subject": "Reading",
+    "skillLevel": "Not even letter",
+    "percentage": 8.5,
+    "year": "2024",
+    "sampleSize": "N/A"
+  }
+]
