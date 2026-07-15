@@ -1,258 +1,188 @@
-# State Learning Command Center (SLCC)
+# 🎯 State Learning Command Center (SLCC)
 
-A decision-support platform that transforms static ASER reports into prioritized, trackable, school-level interventions for State Education Officers.
-
----
-
-## Problem Statement
-
-**State Education Officers** currently have **a massive backlog of unaddressed learning deficits** because **they rely on reactive, static, and disconnected yearly ASER data**, which means **scarce educational budgets are allocated inefficiently and learning gaps compound over time.**
+> **A decision-support platform that transforms static ASER reports into prioritized, budget-tracked, closed-loop interventions — so State Education Officers spend minutes deciding, not hours digging.**
 
 ---
 
-## Target User
+## 🚨 The Problem
 
-**Primary User:** State Education Officer (SEO)
+**Who is affected:** State Education Officers (SEOs) — officials responsible for the learning health of hundreds of thousands of students across an entire state.
 
-The SEO is responsible for the educational health of thousands of students across multiple blocks. 
+**The pain point:** Every year, the ASER (Annual Status of Education Report) tells an SEO that *"43% of Grade 3 students in Bihar cannot read a simple paragraph."* But it stops there. There is no ranked action list, no cost model, no accountability chain, and no way to track whether anything was done about it. The SEO is left exporting CSVs, building spreadsheets, and guessing at priorities while the academic year runs out.
 
-* **Daily Workflow:** They review reports, allocate budgets, approve interventions, and monitor block-level performance.
-* **Pain Points:** They suffer from information overload. When a state has 4,000 failing schools, figuring out *where* to deploy limited resources is paralyzing.
-* **Decision Making:** They need actionable intelligence, not just data. They need to know what to fix, how much it will cost, and what the expected return on investment (ROI) is.
-* **Why existing ASER reports are insufficient:** ASER provides an excellent diagnostic snapshot, but it is static. It tells a SEO that "43% of Grade 3 students cannot read," but it does not tell them *what to do about it* today, or how to track the progress of interventions over the year.
+**The business consequence:** Scarce public education budgets — in this prototype, ₹20 Lakhs per cycle — are deployed reactively or not at all. Learning gaps that could have been closed in one cycle compound into structural failures by the next. Without a closed-loop system, there is no proof that any intervention was ever launched, reviewed, or completed.
 
 ---
 
-## Why this Product Exists
+## ✨ Product Features
 
-Historically, educational governance relies heavily on **lagging indicators** (annual standardized test scores). By the time the data is processed, the academic year is over, and the students have moved on. 
+### 1. Priority Action Queue
 
-This results in highly **manual workflows** where SEOs export CSVs, create spreadsheets, and guess at intervention strategies based on **reactive decision making**.
+The home screen of the SLCC is not a dashboard of charts — it is a ranked to-do list for the SEO's most urgent decision.
 
-The SLCC shifts this paradigm by introducing **leading indicators**. By tracking active interventions, budget burn rates, and real-time execution progress, the SLCC allows SEOs to proactively manage the academic recovery lifecycle before the next ASER cycle even begins.
+On load, a client-side rule engine clusters the raw ASER dataset by `State × Grade × Assessment`, sorts by severity (highest deficit percentage first), and cross-checks whether any active intervention already exists for that cluster. The result is an auto-generated **Priority #1 card** that surfaces the single worst unaddressed gap in the state, complete with a computed severity badge, a derivation of the State Health Score, and a live budget remaining widget.
 
----
+**Why it matters:** An SEO managing thousands of schools cannot determine priority from a spreadsheet. This feature eliminates analysis paralysis by making the highest-leverage action inescapably obvious.
 
-## Product Features
+### 2. Intervention Planner (Simulation Engine)
 
-### Priority Action Queue
-* **Problem Solved:** Overcomes analysis paralysis by automatically surfacing the most critical learning deficits across the state.
-* **Inputs:** Raw ASER dataset, historical trends, current active interventions.
-* **Outputs:** A ranked, actionable queue of top priorities.
-* **User Interaction:** The SEO clicks "Investigate" or "Simulate" to immediately begin crafting a response to the most severe deficits.
-* **Business Value:** Saves hours of manual data mining and ensures that the highest-risk schools are not ignored.
-* **Engineering Implementation:** Uses a sorting algorithm on the client-side state to aggregate data clusters by severity, filter out gaps that already have active interventions, and generate a dynamic call-to-action.
+When an SEO clicks into a risk cluster, they enter a **strategy simulation matrix** — not a form. The planner presents up to 4 pre-built pedagogical strategies (e.g., *Teacher Reading Circles* at ₹6L, *Foundational Numeracy Camp* at ₹8L) filtered by the selected assessment type.
 
-### School Risk Explorer
-* **Problem Solved:** Allows SEOs to dive deep into the data when they need specific diagnostic context.
-* **Inputs:** Aggregated state, grade, and subject-level data.
-* **Outputs:** Interactive cards showing clustered deficit percentages.
-* **User Interaction:** Filters by state, grade, and subject to isolate systemic failures, then clicks into specific clusters for a skill-level breakdown.
-* **Business Value:** Provides transparency and builds trust in the system's automated prioritization.
-* **Engineering Implementation:** Leverages React's `useMemo` to efficiently filter and cluster raw JSON data into meaningful decision units in real-time without backend latency.
+For each strategy, the planner renders live projections:
+- **Expected deficit after intervention:** `baseline% → reduced%` (computed from the strategy's configured `reduction` coefficient)
+- **Projected State Health Score impact:** `current → current + floor(reduction / 5)`
+- **Post-launch budget remaining**
 
-### Intervention Planner
-* **Problem Solved:** Evaluates the ROI of an intervention before committing budget.
-* **Inputs:** The selected learning gap, available budget, and predefined pedagogical strategies.
-* **Outputs:** Projected new baseline deficit, estimated cost, and projected State Health Score impact.
-* **User Interaction:** The SEO selects a strategy, views the simulated impact metrics, and commits resources to launch it.
-* **Business Value:** Prevents wasteful spending on interventions that do not mathematically move the needle.
-* **Engineering Implementation:** Calculates relative reductions dynamically based on the active gap's severity and the chosen strategy's configuration. It strictly guards against duplicate interventions for the same gap.
+A duplicate-check guard prevents the same strategy from being applied to the same gap twice. Clicking *Commit Resources & Launch* creates a `draft` record in the intervention pipeline and redirects to the Tracker.
 
-### Intervention Tracker
-* **Problem Solved:** Prevents initiatives from dying in the "implementation phase."
-* **Inputs:** Running interventions and status updates.
-* **Outputs:** A Kanban-style pipeline tracking Draft, Approved, Running, and Completed interventions.
-* **User Interaction:** The SEO uses an executive decision panel to Approve & Deploy, Request Changes (Needs Revision), or Reject initiatives, along with logging reasons.
-* **Business Value:** Creates a closed-loop accountability system.
-* **Engineering Implementation:** Uses a robust state object containing history arrays, review dates, and dynamic badge rendering. Rejected initiatives instantly refund reserved budgets via derived state calculations.
+**Why it matters:** It replaces a multi-day internal approval process with a 90-second simulation that gives the SEO quantified ROI *before* they commit a single rupee.
 
-### Impact Dashboard
-* **Problem Solved:** Provides a high-level executive summary of the state's operational health.
-* **Inputs:** The aggregated dataset and the current state of the intervention pipeline.
-* **Outputs:** A dynamic State Health Score, budget burn down, and active intervention counts.
-* **User Interaction:** Passive monitoring and "Simulate Monthly Update" timeline advancement.
-* **Business Value:** Offers a quick pulse-check for reporting to state secretaries.
-* **Engineering Implementation:** The Health Score is a derived state metric that calculates a baseline from the raw data severity and dynamically adjusts based on the success of completed interventions.
+### 3. Intervention Tracker (Kanban Pipeline)
+
+Every intervention that exits the Planner enters a 4-stage Kanban pipeline: **Draft → Approved → Running → Completed**. The Tracker also surfaces an automatic **Needs Attention** alert rail for any initiative that is overdue for review (`reviewDate < now`) or has been sitting in `draft` without a decision.
+
+The SEO operates an **executive decision panel** on each card: Approve & Deploy, Request Changes (with a logged reason), or Reject. Rejection is non-destructive — the budget is instantly refunded to the remaining balance via derived state: `budgetRemaining = TOTAL_BUDGET - usedBudget`. A separate **Financial Ledger** provides a timestamped, chronological audit trail of every `Reserved` and `Deducted` transaction.
+
+**Why it matters:** This is the accountability layer that most education platforms lack entirely. Without it, interventions die in the "planning" phase with no paper trail. The SLCC makes it impossible for a draft to go stale unnoticed.
 
 ---
 
-## Product Flow
+## 🤖 Practical AI Integration
 
-The SLCC operates on a closed-loop system:
+The SLCC implements **rule-based AI reasoning** — deterministic, auditable, and explainable. No black boxes.
 
-**Priority Queue** 
-*(AI flags a severe Grade 8 English deficit)* 
-↓ 
-**School Risk Explorer / Risk Detail** 
-*(SEO unpacks the cluster to see specific skill-level failures)* 
-↓ 
-**Intervention Planner** 
-*(SEO models the cost/impact of "Teacher Reading Circles")* 
-↓ 
-**Intervention Tracker** 
-*(SEO formally approves the draft, moving it to Running)* 
-↓ 
-**Monthly Update** 
-*(Time passes; the intervention completes)* 
-↓ 
-**Impact Dashboard** 
-*(The State Health Score automatically increases by 8 points)* 
+| Feature | AI Logic |
+|---|---|
+| **Priority #1 Auto-Selection** | Sorts all `State-Grade-Assessment` clusters by severity, filters out those with active interventions, and surfaces the top result with a machine-generated rationale (e.g., *"Deficit has increased 12% YoY; no active intervention exists for Grade 5"*). |
+| **AI Confidence Score** | Each pedagogical strategy carries a `confidence` value (75%–91%), rendered in the Planner to signal how well-evidenced each approach is. |
+| **Health Score Engine** | A pure function (`calculateBaseHealthScore`) derives a 0–100 score from the severity density of the raw dataset, then adds bonus points for every running/completed intervention: `+floor(strategy.reduction / 5)` per initiative. The score is **live** — it moves when the SEO takes action. |
+| **AI Prioritization Explanation** | The Risk Detail workspace renders a structured explanation of *why* a gap was prioritized, citing ASER trend data, monthly assessment signals, principal notes, and attendance figures — mimicking the output of a future LLM reasoning chain. |
+| **Principal Notes (AI Summary)** | The Intervention Detail workspace renders a contextual, gap-aware summary that demonstrates where LLM-summarized qualitative telemetry would be injected. |
+
+> **Engineering honesty:** The current prototype is entirely deterministic and client-side. No external LLM APIs are called. The AI surfaces are designed as **integration points** — the data contracts are in place; the model endpoint is not yet wired.
 
 ---
 
-## AI Usage
+## 📊 Success Metrics
 
-The SLCC leverages intelligent design principles, mixing implemented rule-based logic with a clear roadmap for generative AI.
-
-### Implemented Logic
-* **AI Prioritization Rationale:** A rule-based inference engine that explains *why* an item is #1 in the queue (e.g., checking for lack of existing interventions, trend severity, and affected population).
-* **AI Summary of Principal Notes:** Currently implemented as static mocked insights derived from the intervention context to demonstrate how LLM-summarized qualitative feedback (attendance, teacher notes) will be integrated into the dashboard.
-
-### Future Roadmap
-* **Future Intervention Recommendation Engine:** An LLM that ingests historical intervention success rates to dynamically suggest the best strategy for a specific school block, rather than relying on hardcoded strategies.
-* **Future Forecasting:** Predictive ML models that forecast drop-out rates based on current ASER deficits before the end of the academic year.
-
-> **Note:** The current prototype relies entirely on deterministic, client-side rule engines to simulate AI decision-making. No external LLM APIs are currently called.
+| Metric | Measurement | Target |
+|---|---|---|
+| **Time-to-Plan** | Time from opening the app to committing a new intervention | < 18 minutes (vs. 4+ hours manually) |
+| **Intervention Coverage Rate** | % of "Critical" deficit clusters with at least one active intervention | > 70% by end of quarter |
+| **Budget Deployment Rate** | % of the ₹20L annual allocation actively committed to Running interventions | > 80% (tracking resource underutilization from 14% → 2%) |
 
 ---
 
-## System Architecture
+## 🛠️ Tech Stack
 
-The application is built as a highly robust Single Page Application (SPA).
-
-* **Dataset:** The raw ASER data is stored in `full_aser.json`.
-* **State Management:** A centralized `appState` object in `App.jsx` handles global navigation (`currentWorkspace`), contextual payloads (`activeGap`, `activeIntervention`), and the intervention pipeline.
-* **Filtering & Clustering:** Raw data rows are dynamically grouped into `State-Grade-Assessment` clusters using a global helper function (`aggregateDataClusters`), ensuring UI cards represent meaningful decision units rather than duplicate rows.
-* **Health Score Engine:** A pure function that derives the state's health by evaluating the severity density of the raw dataset and modifying it based on completed intervention reductions.
-* **Budget Engine:** Calculates `used` and `reserved` budgets strictly from the status of items in the pipeline array. `rejected` interventions instantly release funds.
-* **Navigation:** A robust custom router using a history stack allows deep-linking and seamless "Back" button functionality across nested workspaces.
-
----
-
-## Success Metrics
-
-### Leading Metrics
-* **Pipeline Velocity:** The average time an intervention spends in "Draft" before being approved or rejected.
-* **Budget Deployment Rate:** The percentage of the allocated budget actively committed to "Running" interventions.
-* **Intervention Coverage:** The percentage of "Critical" gaps that have at least one active intervention attached to them.
-
-*Why they matter:* Leading indicators tell the SEO if the administrative machinery is actually working. If budget deployment is 0%, learning outcomes will not improve.
-
-### Lagging Metrics
-* **State Health Score:** The composite score derived from the severity of deficits.
-* **Actual Deficit Reduction:** The measured change in ASER scores year-over-year.
-
-*Why they matter:* Lagging indicators prove whether the interventions were actually effective pedagogically.
+| Layer | Technology | Rationale |
+|---|---|---|
+| **UI Framework** | React 19 (`react`, `react-dom`) | Declarative component model for complex, rapidly-mutating client-side state |
+| **State Management** | Native `useState` + `useMemo` | Centralized `appState` prop-drilling eliminates Redux overhead; `useMemo` gates expensive cluster aggregations |
+| **Routing** | Custom history-stack router | `navigate()` pushes to a `history` array; `navigateBack()` pops it — nested deep-links without a routing library |
+| **Icons** | `lucide-react ^1.24.0` | Consistent, lightweight SVG icon set |
+| **Styling** | Vanilla CSS (`index.css`) | Strict design token system (spacing, shadows, status colors) for an "executive briefing" aesthetic, no UI library |
+| **Build & Dev Server** | Vite 8 + `@vitejs/plugin-react` | Sub-second HMR; `npm run dev` starts the server instantly |
+| **Data Pipeline** | Node.js ESM (`process_csv.mjs`) + `papaparse ^5.5.4` | Transforms raw CSV to structured JSON at build time |
+| **Testing** | Vitest + `@testing-library/react` + jsdom | Component render tests without a real browser environment |
+| **Linting** | oxlint | Fast Rust-based linter, configured via `.oxlintrc.json` |
 
 ---
 
-## Technology Stack
+## 🚀 Getting Started
 
-* **Core Framework:** React 19. React was chosen for its declarative component model and seamless handling of complex, rapidly mutating client-side state.
-* **State Management:** React `useState` and `useMemo`. Given the prototype scope, native hooks were sufficient. `useMemo` is heavily leveraged to prevent expensive recalculations of the clustered dataset on every render.
-* **Styling:** Vanilla CSS (`index.css`). Vanilla CSS was explicitly chosen to demonstrate total control over the design system, enforcing strict, consistent design tokens (padding, soft shadows, 1px borders) for an "executive briefing" aesthetic without relying on bulky external UI libraries.
-* **Build Tooling:** Vite for lightning-fast HMR and production bundling, and Vitest/JSDOM for robust component rendering tests.
+```bash
+# 1. Clone the repository
+git clone <repository_url>
+cd flexera_prototype
+
+# 2. Install all dependencies (React 19, Vite, Vitest, oxlint, lucide-react)
+npm install
+
+# 3. Start the development server (hot module replacement enabled)
+npm run dev
+```
+
+The app will be available at `http://localhost:5173` by default.
+
+```bash
+# Optional: Regenerate the operational dataset from the raw CSV
+node scripts/process_csv.mjs
+
+# Optional: Run component render tests
+npx vitest
+
+# Optional: Lint the codebase
+npm run lint
+
+# Optional: Build the production bundle
+npm run build
+```
 
 ---
 
-## Repository Structure
+## 🗂️ Data Methodology
+
+The operational dataset (`src/data/full_aser.json`) is generated by `scripts/process_csv.mjs` from the raw combined ASER CSV (`aser_combined_final.csv`). The following rules and assumptions govern the transformation:
+
+**Source Schema (12 columns):**
+`report_year`, `report_type`, `state`, `grade`, `gender`, `school_type`, `assessment_type`, `skill_level`, `percentage`, `sample_size`, `area_type`, `source`
+
+**Filtering & Transformation Rules:**
+
+1. **Scope:** Retains all rows across all years, states, grades, assessment types, and skill levels to preserve the full diagnostic picture.
+2. **Missing Data:** Rows where `percentage` is empty, `"NA"`, or non-numeric are **silently dropped** — they represent absent survey entries, not zero performance.
+3. **Gender & School Type:** All subdivisions (`Male`, `Female`, `All` / `Government`, `Private`, `All`) are retained. The UI's `aggregateDataClusters()` function groups by `State-Grade-Assessment` and surfaces the **worst-performing** sub-cohort as the cluster headline — ensuring the most severe signal is never masked by an aggregate.
+4. **Uniqueness:** Each row is assigned a deterministic ID: `{state}-{year}-{grade}-{assessment}-{skillLevel}-{rowIndex}` for stable React keys.
+5. **Display Cap:** The School Risk Explorer renders a maximum of 50 clustered cards at a time to prevent DOM overload on the full 3.4MB dataset.
+
+**Known Limitations:**
+- The dataset is a **static JSON file**. Browser refresh resets all pipeline state — no `localStorage` persistence in this version.
+- The CSV parser uses a basic `line.split(',')` — commas inside quoted fields in the `source` column may cause column misalignment on rare edge rows.
+- All qualitative fields (Principal Notes, attendance figures) are **mocked static strings** demonstrating the UI contract for future LLM-sourced data.
+
+---
+
+## 📁 Repository Structure
 
 ```
 flexera_prototype/
 ├── src/
 │   ├── data/
-│   │   └── full_aser.json      # Operational dataset
-│   ├── App.jsx                 # Core application logic & state engine
-│   ├── index.css               # Design system & tokens
-│   └── main.jsx                # React entry point
+│   │   ├── full_aser.json        # 3.4MB operational dataset (generated)
+│   │   └── historical_aser.json  # Supplementary historical trend data
+│   ├── App.jsx                   # All workspaces, state engine, and router (1,405 lines)
+│   ├── index.css                 # Design token system and all component styles
+│   └── main.jsx                  # React entry point
 ├── scripts/
-│   └── process_csv.mjs         # Node script for data pipeline generation
-├── test-render.test.jsx        # Vitest integration tests
+│   └── process_csv.mjs           # Node ESM pipeline: CSV → JSON
+├── test-render.test.jsx           # Vitest component render tests
+├── .oxlintrc.json                 # Linting configuration
 ├── package.json
 └── vite.config.js
 ```
 
 ---
 
-## Running Locally
+## 🎬 Demo Walkthrough
 
-1. **Clone the repository:**
-   ```bash
-   git clone <repository_url>
-   cd flexera_prototype
-   ```
-
-2. **Install dependencies:**
-   ```bash
-   npm install
-   ```
-
-3. **Run the development server:**
-   ```bash
-   npm run dev
-   ```
-
-4. **Build for production:**
-   ```bash
-   npm run build
-   ```
+1. **Priority Action Queue** → Open the app. Priority #1 auto-selects the worst unaddressed deficit in the dataset. Click **Review** to see the machine-generated rationale.
+2. **Risk Detail** → Click **Review Risk Detail**. Read the AI prioritization explanation — ASER trend, monthly assessment, principal report, and attendance signals are all cited.
+3. **Intervention Planner** → Click **Open in Intervention Planner**. Select *Library Kits* (₹2L, Low effort). Watch the projected Health Score and remaining budget update live. Click **Commit Resources & Launch**.
+4. **Intervention Tracker** → Navigate to the Tracker. Your new initiative appears in the **Draft** column, flagged in the Needs Attention rail. Click the card, open the side panel, and click **Request Changes** with a reason.
+5. **Approval → Deployment** → Click **Approve & Deploy**. The card moves to **Running**.
+6. **Closing the Loop** → Click **Simulate Monthly Update**. The intervention completes. Navigate to the **Impact Dashboard** and observe the State Health Score permanently increase.
 
 ---
 
-## Demo Walkthrough
+## 🗺️ Future Roadmap
 
-1. **Priority Action Queue:** Open the app. The Priority Action Queue automatically identifies the single worst learning deficit cluster in the dataset and surfaces it as Priority #1.
-2. **Review:** Click **Review** on the Priority #1 card to see the AI rationale. Click **Review Risk Detail** to navigate to the School Risk Explorer detail view.
-3. **Planning:** Click **Open in Intervention Planner**. Select a strategy (e.g., "Library Kits"). Watch the projected Health Score and Budget update in real-time. Click **Commit Resources & Launch**.
-4. **Approval Workflow:** Navigate to the **Intervention Tracker**. Click your newly drafted intervention. In the side panel, click **Request Changes**, enter a reason, and submit. Notice the "Needs Revision" badge appear on the Kanban card.
-5. **Deployment:** Click the card again, select **Approve & Deploy**. The card moves to the Running column.
-6. **Closing the Loop:** Click **Simulate Monthly Update** at the top of the tracker. Watch the intervention complete, then switch to the **Impact Dashboard** to see the State Health Score permanently increase.
-
----
-
-## Assignment Requirements Mapping
-
-| Requirement | Implementation |
-| :--- | :--- |
-| **Defined User** | The State Education Officer (SEO). |
-| **Problem Statement** | Explicitly defined in the README; focuses on bridging the gap between static diagnostic data and active remediation. |
-| **Named Features** | Priority Action Queue, School Risk Explorer, Intervention Planner, Intervention Tracker, Impact Dashboard. |
-| **Working Prototype** | Fully functional React SPA with complex state management, available via `npm run dev`. |
-| **Interactive Feature** | The Intervention Planner seamlessly ties into the Tracker pipeline and budget engine. |
-| **AI Use Cases** | Implemented rule-based prioritization; roadmapped future LLM recommendation engines. |
-| **Success Metrics** | Defined explicitly in the README (Pipeline Velocity, Coverage, Health Score). |
-| **Data Pipeline** | `scripts/process_csv.mjs` demonstrates how raw CSV datasets were transformed into the operational JSON structure. |
-| **Product Design** | Custom CSS design system tailored for an "Executive Briefing" aesthetic (soft shadows, consistent padding, high signal-to-noise ratio). |
+- **LLM Recommendation Engine** — Replace hardcoded `STRATEGIES` with a model that ingests historical intervention success rates per state-block to dynamically suggest the highest-probability strategy.
+- **Predictive Risk Forecasting** — ML model to flag schools at high risk of dropping below baseline *before* the next ASER cycle.
+- **Authentication & RBAC** — Block Education Officers and Principals log in to submit telemetry directly; SEOs retain approval authority.
+- **Real-time Database** — Migrate `full_aser.json` to PostgreSQL via a Node/Express backend, enabling cross-session persistence.
+- **Live Monthly Assessments** — Replace the *Simulate Monthly Update* button with real school-level telemetry ingestion.
 
 ---
 
-## Engineering Decisions
-
-* **Rule-based Logic vs. ML:** For a prototype, deterministic rule-based algorithms (like sorting by highest deficit and checking for duplicates) provide immediate, verifiable value. Implementing a fake ML model would be unreliable and difficult to debug during an interview.
-* **Client-Side State:** Redux or Context API was deemed overkill. A centralized `appState` object passed down via props enforces strict unidirectional data flow, making the prototype exceptionally easy to reason about.
-* **Workflow Engine:** The pipeline was designed with explicit states (`draft`, `needs_revision`, `approved`, `running`, `completed`, `rejected`) rather than a simple boolean toggle. This mimics enterprise ERP systems and allows for accurate budget locking and refunding.
-
----
-
-## Future Roadmap
-
-* **Authentication & Role-Based Access:** Allowing Block Education Officers and Principals to log in and update intervention statuses directly.
-* **Real-time Database:** Migrating the static JSON dataset to a PostgreSQL database via a lightweight backend (e.g., Node/Express).
-* **Live Monthly Assessments:** Integrating dynamic monthly test scores to adjust intervention trajectories in real-time, rather than waiting for annual ASER reports.
-* **Predictive Risk Modeling:** Deploying a true ML model to flag schools that are at high risk of dropping below baseline *before* the annual assessment.
-
----
-
-## Known Limitations
-
-* **Static Dataset:** The application runs entirely on a static JSON file. Refreshing the browser will reset the pipeline state.
-* **Client-Side Persistence:** There is no `localStorage` implementation in this version.
-* **No Authentication:** The app currently assumes the user is the SEO with global permissions.
-* **Mocked Text:** Some qualitative fields (like Principal Notes) use static strings for demonstration purposes.
-
----
-
-## Conclusion
-
-The State Learning Command Center demonstrates that effective Product Engineering is not about just rendering charts on a dashboard. It is about understanding the user's workflow, identifying the exact moment of friction (analysis paralysis and disconnected implementation), and building a closed-loop system that actively drives decision-making, accountability, and measurable impact.
+*The State Learning Command Center demonstrates that effective Product Engineering is not about rendering charts. It is about understanding the exact moment of friction in a user's workflow — the paralysis between seeing a problem and knowing what to do about it — and building a closed-loop system that drives decisions, enforces accountability, and produces measurable outcomes.*
